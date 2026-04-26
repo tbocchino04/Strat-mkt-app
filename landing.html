@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AVANZA — Lo que no se mide, no avanza.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Variables ── */
+    :root {
+      --violet:       #6B35EC;
+      --violet-mid:   rgba(107, 53, 236, 0.55);
+      --violet-light: rgba(107, 53, 236, 0.22);
+      --bg-light:     #F5F3FF;
+      --bg-dark:      #0D0B1A;
+      --white:        #FFFFFF;
+      --text-dark:    #1A1033;
+      --text-muted:   #6B5E8A;
+      --radius:       12px;
+    }
+
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-light);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    /* ── Tipografía ── */
+    h1, h2, h3, nav .brand { font-family: 'Syne', sans-serif; font-weight: 800; }
+    h1 { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.1; }
+    h2 { font-size: clamp(1.5rem, 3vw, 2.25rem); line-height: 1.2; }
+    h3 { font-size: 1.1rem; }
+    p  { font-size: 1rem; color: var(--text-muted); }
+
+    /* ── Logo symbol ── */
+    .logo-symbol {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 3px;
+      margin-right: 8px;
+    }
+    .logo-symbol span {
+      display: block;
+      width: 9px;
+      border-radius: 2px;
+      background: var(--violet);
+    }
+    .logo-symbol span:nth-child(1) { height: 9px;  opacity: 1; }
+    .logo-symbol span:nth-child(2) { height: 15px; opacity: 0.55; }
+    .logo-symbol span:nth-child(3) { height: 21px; opacity: 0.22; }
+
+    .logo-symbol.lg span { width: 14px; }
+    .logo-symbol.lg span:nth-child(1) { height: 14px; }
+    .logo-symbol.lg span:nth-child(2) { height: 24px; }
+    .logo-symbol.lg span:nth-child(3) { height: 34px; }
+
+    .logo-symbol.white span { background: var(--white); }
+
+    /* ── Nav ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(245, 243, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(107, 53, 236, 0.12);
+      padding: 0 5%;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    nav .brand {
+      font-size: 1.25rem;
+      color: var(--violet);
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+    nav .brand .logo-symbol span { background: var(--violet); }
+    .btn {
+      display: inline-block;
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity .2s, transform .15s;
+      border: none;
+    }
+    .btn:hover { opacity: .88; transform: translateY(-1px); }
+    .btn-primary   { background: var(--violet); color: var(--white); }
+    .btn-outline   { background: transparent; border: 2px solid var(--violet); color: var(--violet); }
+    .btn-white     { background: var(--white); color: var(--violet); }
+
+    /* ── Sections ── */
+    section { padding: 90px 5%; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      font-size: 0.75rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--violet);
+      margin-bottom: 12px;
+    }
+
+    /* ── Hero ── */
+    #hero {
+      background: var(--bg-light);
+      padding-top: 100px;
+      padding-bottom: 100px;
+      text-align: center;
+    }
+    #hero .eyebrow {
+      display: inline-block;
+      background: var(--violet-light);
+      color: var(--violet);
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      font-size: 0.8rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+    }
+    #hero h1 { color: var(--text-dark); margin-bottom: 20px; }
+    #hero h1 span { color: var(--violet); }
+    #hero .subtitle {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 540px;
+      margin: 0 auto 40px;
+    }
+    .waitlist-form {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      max-width: 480px;
+      margin: 0 auto 16px;
+    }
+    .waitlist-form input {
+      flex: 1;
+      min-width: 220px;
+      padding: 12px 18px;
+      border: 1.5px solid rgba(107, 53, 236, 0.3);
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      background: var(--white);
+      color: var(--text-dark);
+      outline: none;
+      transition: border-color .2s;
+    }
+    .waitlist-form input:focus { border-color: var(--violet); }
+    .waitlist-form input::placeholder { color: var(--text-muted); }
+    .hero-footnote {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+    .hero-symbol {
+      margin-top: 70px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 8px;
+    }
+    .hero-symbol span {
+      display: block;
+      width: 48px;
+      border-radius: 6px;
+      background: var(--violet);
+    }
+    .hero-symbol span:nth-child(1) { height: 48px;  opacity: 1; }
+    .hero-symbol span:nth-child(2) { height: 80px;  opacity: 0.55; }
+    .hero-symbol span:nth-child(3) { height: 116px; opacity: 0.22; }
+
+    /* ── Problema ── */
+    #problema { background: var(--white); }
+    .pain-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      margin-top: 48px;
+    }
+    .pain-card {
+      background: var(--bg-light);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+    .pain-card .emoji { font-size: 2rem; margin-bottom: 14px; }
+    .pain-card h3 { margin-bottom: 8px; color: var(--text-dark); }
+
+    /* ── Solución ── */
+    #solucion { background: var(--bg-light); }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+      margin-top: 48px;
+    }
+    .feature-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 32px;
+      border: 1.5px solid rgba(107, 53, 236, 0.12);
+    }
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--violet-light);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+    .feature-icon .logo-symbol span { background: var(--violet); width: 7px; }
+    .feature-icon .logo-symbol span:nth-child(1) { height: 7px; }
+    .feature-icon .logo-symbol span:nth-child(2) { height: 12px; }
+    .feature-icon .logo-symbol span:nth-child(3) { height: 17px; }
+    .feature-card h3 { margin-bottom: 10px; color: var(--text-dark); }
+
+    /* ── Cómo funciona ── */
+    #como { background: var(--bg-dark); }
+    #como h2, #como .section-label { color: var(--white); }
+    #como p { color: rgba(255,255,255,0.55); }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 32px;
+      margin-top: 48px;
+    }
+    .step { position: relative; }
+    .step-number {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 3rem;
+      color: var(--violet-light);
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+    .step h3 { color: var(--white); margin-bottom: 8px; }
+
+    /* ── Para quién ── */
+    #paraquien { background: var(--white); }
+    .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-top: 48px;
+    }
+    .profile-card {
+      border-radius: var(--radius);
+      padding: 28px;
+      border: 1.5px solid rgba(107, 53, 236, 0.12);
+    }
+    .profile-card .role {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 0.8rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--violet);
+      margin-bottom: 10px;
+    }
+    .profile-card h3 { margin-bottom: 8px; color: var(--text-dark); font-size: 1rem; }
+
+    /* ── Planes ── */
+    #planes { background: var(--bg-light); }
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      margin-top: 48px;
+    }
+    .plan-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 32px;
+      border: 1.5px solid rgba(107, 53, 236, 0.12);
+      position: relative;
+    }
+    .plan-card.destacado {
+      background: var(--violet);
+      border-color: var(--violet);
+    }
+    .plan-card.destacado h3,
+    .plan-card.destacado .plan-price,
+    .plan-card.destacado li,
+    .plan-card.destacado .plan-desc { color: var(--white); }
+    .plan-card.destacado li::before { color: rgba(255,255,255,0.7); }
+    .plan-badge {
+      display: inline-block;
+      background: var(--white);
+      color: var(--violet);
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 0.7rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 100px;
+      margin-bottom: 16px;
+    }
+    .plan-card h3 { font-family: 'Syne', sans-serif; font-weight: 800; margin-bottom: 6px; }
+    .plan-desc { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 20px; }
+    .plan-price {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.75rem;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+    }
+    .plan-period { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 24px; }
+    .plan-card ul { list-style: none; }
+    .plan-card li {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      padding: 6px 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .plan-card li::before { content: "✓"; color: var(--violet); font-weight: 800; flex-shrink: 0; }
+
+    /* ── CTA final ── */
+    #cta {
+      background: var(--violet);
+      text-align: center;
+    }
+    #cta h2, #cta p { color: var(--white); }
+    #cta p { font-size: 1.1rem; opacity: 0.8; margin: 16px auto 36px; max-width: 480px; }
+    #cta .waitlist-form input {
+      background: rgba(255,255,255,0.15);
+      border-color: rgba(255,255,255,0.3);
+      color: var(--white);
+    }
+    #cta .waitlist-form input::placeholder { color: rgba(255,255,255,0.6); }
+    #cta .hero-footnote { color: rgba(255,255,255,0.55); }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--bg-dark);
+      padding: 40px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    footer .brand {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      color: var(--white);
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+    footer p { font-size: 0.82rem; color: rgba(255,255,255,0.35); }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      section { padding: 60px 5%; }
+      .waitlist-form { flex-direction: column; }
+      .waitlist-form input { min-width: 100%; }
+      footer { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="brand">
+    <span class="logo-symbol">
+      <span></span><span></span><span></span>
+    </span>
+    AVANZA
+  </a>
+  <a href="#waitlist-final" class="btn btn-primary">Quiero acceso anticipado</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="container">
+    <div class="eyebrow">Seguimiento de obra · Argentina</div>
+    <h1>Lo que no se mide,<br><span>no avanza.</span></h1>
+    <p class="subtitle">
+      Checklists por rubro, seguimiento en tiempo real y visibilidad compartida entre cliente y contratista. Sin Excel. Sin llamadas de más.
+    </p>
+    <form class="waitlist-form" action="https://formspree.io/f/TU_FORM_ID" method="POST">
+      <input type="email" name="email" placeholder="tu@email.com" required />
+      <button type="submit" class="btn btn-primary">Quiero acceso anticipado</button>
+    </form>
+    <p class="hero-footnote">Gratis para siempre en el plan básico. Sin tarjeta de crédito.</p>
+    <div class="hero-symbol">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEMA -->
+<section id="problema">
+  <div class="container">
+    <p class="section-label">El problema</p>
+    <h2>Así funciona hoy el<br>seguimiento de obra</h2>
+    <div class="pain-grid">
+      <div class="pain-card">
+        <div class="emoji">📱</div>
+        <h3>Cadenas de WhatsApp</h3>
+        <p>Fotos perdidas entre mensajes, actualizaciones que nadie entiende y conversaciones que no quedan registradas.</p>
+      </div>
+      <div class="pain-card">
+        <div class="emoji">📊</div>
+        <h3>Excel desactualizado</h3>
+        <p>Planillas que nadie mantiene al día, versiones duplicadas y datos que no reflejan lo que pasa en la obra.</p>
+      </div>
+      <div class="pain-card">
+        <div class="emoji">📞</div>
+        <h3>"¿Cómo va la obra?"</h3>
+        <p>El cliente llama todos los días. El contratista pierde tiempo explicando. Nadie tiene certeza de nada.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUCIÓN -->
+<section id="solucion">
+  <div class="container">
+    <p class="section-label">La solución</p>
+    <h2>Todo lo que tu obra necesita,<br>en un solo lugar</h2>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon">
+          <span class="logo-symbol"><span></span><span></span><span></span></span>
+        </div>
+        <h3>Checklists por rubro</h3>
+        <p>Plantillas listas para cada trabajo: plomería, electricidad, albañilería, pintura y más. Actualizables desde la obra, en tiempo real.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <span class="logo-symbol"><span></span><span></span><span></span></span>
+        </div>
+        <h3>Seguimiento en tiempo real</h3>
+        <p>Cada tarea completada se registra al instante. El avance de la obra siempre actualizado, sin demoras ni versiones viejas.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <span class="logo-symbol"><span></span><span></span><span></span></span>
+        </div>
+        <h3>Visibilidad compartida</h3>
+        <p>Cliente y contratista ven exactamente lo mismo. Menos llamadas, más confianza. La obra transparente para todos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CÓMO FUNCIONA -->
+<section id="como">
+  <div class="container">
+    <p class="section-label">Cómo funciona</p>
+    <h2>Tres pasos y tu obra<br>empieza a avanzar</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-number">01</div>
+        <h3>Cargá tu obra</h3>
+        <p>Creá la obra, sumá los rubros que correspondan y asignale tareas a cada uno. Listo en minutos.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">02</div>
+        <h3>Invitá a tu cliente</h3>
+        <p>Tu cliente recibe acceso con un solo clic. Ve el avance en tiempo real sin necesidad de llamarte.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">03</div>
+        <h3>Avanzá con control</h3>
+        <p>Tachá tareas desde la obra. El cliente ve el progreso al instante. Todos saben exactamente dónde están.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARA QUIÉN -->
+<section id="paraquien">
+  <div class="container">
+    <p class="section-label">Para quién</p>
+    <h2>Hecha para todos<br>los que construyen</h2>
+    <div class="profile-grid">
+      <div class="profile-card">
+        <div class="role">Contratista</div>
+        <h3>Menos llamadas, más confianza</h3>
+        <p>El cliente ve todo. Vos te enfocás en la obra.</p>
+      </div>
+      <div class="profile-card">
+        <div class="role">Cliente / Dueño</div>
+        <h3>Seguí tu obra sin molestar a nadie</h3>
+        <p>Sabés exactamente cómo va en cualquier momento.</p>
+      </div>
+      <div class="profile-card">
+        <div class="role">Desarrolladora</div>
+        <h3>Todas tus obras en un solo lugar</h3>
+        <p>Visibilidad completa sin importar cuántos proyectos tengas.</p>
+      </div>
+      <div class="profile-card">
+        <div class="role">Arquitecto / Director</div>
+        <h3>Un checklist por rubro, sin caos</h3>
+        <p>Coordiná cada rubro desde un panel unificado.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANES -->
+<section id="planes">
+  <div class="container">
+    <p class="section-label">Planes</p>
+    <h2>Empezá gratis.<br>Crecé cuando lo necesites.</h2>
+    <div class="plans-grid">
+      <div class="plan-card">
+        <h3>Gratis</h3>
+        <p class="plan-desc">Para empezar y probar.</p>
+        <div class="plan-price">$0</div>
+        <p class="plan-period">para siempre</p>
+        <ul>
+          <li>1 obra activa</li>
+          <li>1 usuario</li>
+          <li>Checklists por rubro</li>
+          <li>Acceso del cliente</li>
+        </ul>
+      </div>
+      <div class="plan-card destacado">
+        <div class="plan-badge">Más popular</div>
+        <h3>Profesional</h3>
+        <p class="plan-desc">Para contratistas que crecen.</p>
+        <div class="plan-price">$12.000</div>
+        <p class="plan-period">por mes</p>
+        <ul>
+          <li>Obras ilimitadas</li>
+          <li>1 usuario</li>
+          <li>Reportes y exportación PDF</li>
+          <li>Soporte prioritario</li>
+        </ul>
+      </div>
+      <div class="plan-card">
+        <h3>Empresa</h3>
+        <p class="plan-desc">Para equipos y desarrolladoras.</p>
+        <div class="plan-price">$35.000</div>
+        <p class="plan-period">por mes</p>
+        <ul>
+          <li>Obras ilimitadas</li>
+          <li>Usuarios ilimitados</li>
+          <li>Panel de administración</li>
+          <li>Branding propio</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section id="cta" id="waitlist-final">
+  <div class="container">
+    <h2>¿Listo para que<br>tu obra avance?</h2>
+    <p>Sumate a la lista de espera. Acceso anticipado gratis para los primeros.</p>
+    <form class="waitlist-form" action="https://formspree.io/f/TU_FORM_ID" method="POST">
+      <input type="email" name="email" placeholder="tu@email.com" required />
+      <button type="submit" class="btn btn-white">Quiero acceso anticipado</button>
+    </form>
+    <p class="hero-footnote">Sin spam. Sin tarjeta de crédito. Solo te avisamos cuando está listo.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="brand">
+    <span class="logo-symbol white">
+      <span></span><span></span><span></span>
+    </span>
+    &nbsp;AVANZA
+  </a>
+  <p>© 2026 AVANZA · Argentina · Lo que no se mide, no avanza.</p>
+</footer>
+
+</body>
+</html>
